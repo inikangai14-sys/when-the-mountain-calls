@@ -1,6 +1,7 @@
 // The keyboard, and nothing else: one keydown becomes one action the game
-// loop consumes. Movement is arrows or WASD; F, T and D answer a foe that
-// blocks the pass; the rest is waiting, resting and starting over.
+// loop consumes. Movement is arrows or WASD; F, T and B answer a foe that
+// blocks the pass (B steps back — D stays a move key, so it can never be
+// an answer key); the rest is waiting, resting and starting over.
 export const ACTION_CONFIRM = 1;
 export const ACTION_NEW = 2;
 export const ACTION_WAIT = 4;
@@ -40,6 +41,7 @@ export function createInput(target) {
     else if (k === 'r' || k === 'R') actions |= ACTION_REST;
     else if (k === 'f' || k === 'F') actions |= ACTION_FIGHT;
     else if (k === 't' || k === 'T') actions |= ACTION_TOSS;
+    else if (k === 'b' || k === 'B') actions |= ACTION_BACK;
     else return;
     event.preventDefault();
   });

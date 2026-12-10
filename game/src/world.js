@@ -586,9 +586,39 @@ export function createWorld(seed) {
   }
 
   function stepBack() {
-    if (!state.prompt) return;
-    log('You step back. The long way around will cost turns — but not blood.');
+    const pr = state.prompt;
+    if (!pr) return;
+    // Give ground for real: one step away from the foe, when the ground
+    // allows it. Straight back first; if that cell is rock or held by
+    // another foe, a sidestep that still puts distance between you and the
+    // foe will do. The long way around starts with not standing
+    // nose-to-nose with the thing that blocks the pass — and it costs a
+    // turn, like every other answer to a foe.
+    const foe = pr.enemy;
+    const p = state.player;
+    const here = Math.abs(p.x - foe.x) + Math.abs(p.y - foe.y);
+    const away = [Math.sign(p.x - foe.x), Math.sign(p.y - foe.y)];
+    const tries = [[away[0], away[1]], [1, 0], [-1, 0], [0, 1], [0, -1]];
+    let best = null;
+    for (const [dx, dy] of tries) {
+      if (dx === 0 && dy === 0) continue;
+      const nx = p.x + dx;
+      const ny = p.y + dy;
+      const dist = Math.abs(nx - foe.x) + Math.abs(ny - foe.y);
+      if (dist <= here) continue;
+      if (!walkable(nx, ny, state.gear) || enemyAt(nx, ny)) continue;
+      if (!best || dist > best.dist) best = { x: nx, y: ny, dist };
+    }
+    if (best) {
+      p.x = best.x;
+      p.y = best.y;
+      state.visited.add(regionOf(best.x, best.y));
+      log('You step back from the foe. The long way around will cost turns — but not blood.');
+    } else {
+      log('No room to step back — you hold your ground and look for the long way around.');
+    }
     state.prompt = null;
+    afterPlayerTurn();
   }
 
   function wait() {

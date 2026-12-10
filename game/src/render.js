@@ -297,7 +297,7 @@ export function createRenderer(canvas) {
     y += 20;
     ctx.fillText(`T  Toss a ration (${st.rations} left) — it wanders off, fed.`, bx + 16, y);
     y += 20;
-    ctx.fillText('D  Step back — take the long way around.', bx + 16, y);
+    ctx.fillText('B  Step back — take the long way around.', bx + 16, y);
   }
 
   function drawOverlay(title, lines, accent) {
@@ -343,7 +343,7 @@ export function createRenderer(canvas) {
     ctx.font = '13px "Courier New", monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('Arrows / WASD — move    . — wait    R — rest    F / T / D — when a foe blocks the pass    N — new mountain', MAP_X, MAP_Y + MAP_H * CELL_H + 6);
+    ctx.fillText('Arrows / WASD — move    . — wait    R — rest    F / T / B — when a foe blocks the pass    N — new mountain', MAP_X, MAP_Y + MAP_H * CELL_H + 6);
     // Credits line: original work, no borrowed art. Wrapped to the panel
     // so it never runs off the canvas edge.
     ctx.fillStyle = 'rgba(125,132,104,0.8)';
