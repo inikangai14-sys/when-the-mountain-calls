@@ -22,7 +22,7 @@ node serve.ts
 | Arrows / WASD | Move (one turn) |
 | `.` | Wait a turn |
 | `R` | Rest (+2 HP, not next to a foe) |
-| `F` / `T` / `D` | When a foe blocks the pass: **F**ight, **T**oss a ration, step back and take the long way (**D**) |
+| `F` / `T` / `B` | When a foe blocks the pass: **F**ight, **T**oss a ration, step back and take the long way (**B**) |
 | `Enter` | Start |
 | `N` | New mountain |
 
